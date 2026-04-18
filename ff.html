@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Front-End Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e2a3a, #0f1a24);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        /* Profile Image with 360 Rotation & Thick Multi-Color Border */
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            margin-top: -50px;
+            margin-bottom: 20px;
+            perspective: 1000px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid;
+            animation: rotate360 3s linear infinite, borderColorShift 2s ease infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        @keyframes rotate360 {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes borderColorShift {
+            0% {
+                border-color: red;
+                box-shadow: 0 0 20px red;
+            }
+            25% {
+                border-color: blue;
+                box-shadow: 0 0 30px blue;
+            }
+            50% {
+                border-color: green;
+                box-shadow: 0 0 25px green;
+            }
+            75% {
+                border-color: orange;
+                box-shadow: 0 0 35px orange;
+            }
+            100% {
+                border-color: red;
+                box-shadow: 0 0 20px red;
+            }
+        }
+
+        .profile-img:hover {
+            animation-play-state: paused;
+            transform: scale(1.1);
+        }
+
+        /* Navigation (Horizontal) */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: inline-block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            color: #1e2a3a;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .nav-menu a:hover {
+            background-color: #1e2a3a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu a.active {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .section.active-section {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #1e2a3a;
+            border-left: 5px solid #ff6b6b;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Editable content styling */
+        .editable-content {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        .edit-btn, .save-btn, .add-btn {
+            background: #1e2a3a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover, .save-btn:hover, .add-btn:hover {
+            background: #ff6b6b;
+            transform: scale(1.05);
+        }
+
+        .edit-textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #1e2a3a;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Skills list */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, #1e2a3a, #2c3e50);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .skill-badge:hover {
+            transform: scale(1.05);
+            background: #ff6b6b;
+        }
+
+        /* History items */
+        .history-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            border-left: 4px solid #ff6b6b;
+            position: relative;
+        }
+
+        .delete-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Contact form */
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background: #1e2a3a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #ff6b6b;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f1a24;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .nav-menu a {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>✨ Selam, I'm  abay alie ✨</h1>
+    <p>Front-End Developer | Creative Thinker</p>
+</header>
+
+<!-- Profile Image with 360 Rotation -->
+<div class="profile-container">
+    <img class="profile-img" 
+         src="photo.jpg" 
+         alt="Profile Image">
+</div>
+
+<!-- Horizontal Navigation -->
+<nav>
+    <ul class="nav-menu">
+        <li><a href="#" data-section="home" class="active">🏠 Home</a></li>
+        <li><a href="#" data-section="skills">⚡ My Skill</a></li>
+        <li><a href="#" data-section="history">📜 My History</a></li>
+        <li><a href="#" data-section="contact">📞 Contact</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+    <!-- Home Section with Data Storage -->
+    <div id="home" class="section active-section">
+        <h2>Welcome to My World</h2>
+        <div id="homeContent" class="editable-content">
+            <!-- Content will be loaded from localStorage -->
+        </div>
+        <button class="edit-btn" onclick="editHome()">✏️ Edit Home Content</button>
+        <button class="save-btn" onclick="saveHome()" style="display:none;">💾 Save Home Content</button>
+    </div>
+
+    <!-- Skills Section with Data Storage -->
+    <div id="skills" class="section">
+        <h2>💻 My Skills</h2>
+        <div id="skillsList" class="skills-list">
+            <!-- Skills will be loaded from localStorage -->
+        </div>
+        <div style="margin-top: 1rem;">
+            <input type="text" id="newSkill" placeholder="Enter new skill" style="padding: 8px; margin-right: 10px;">
+            <button class="add-btn" onclick="addSkill()">➕ Add Skill</button>
+        </div>
+    </div>
+
+    <!-- History Section with Data Storage -->
+    <div id="history" class="section">
+        <h2>📅 My Journey</h2>
+        <div id="historyList">
+            <!-- History items will be loaded from localStorage -->
+        </div>
+        <div style="margin-top: 1rem;">
+            <input type="text" id="newHistoryYear" placeholder="Year (e.g., 2024)" style="padding: 8px; margin-right: 10px; width: 100px;">
+            <input type="text" id="newHistoryText" placeholder="Description" style="padding: 8px; margin-right: 10px; width: 300px;">
+            <button class="add-btn" onclick="addHistory()">➕ Add History</button>
+        </div>
+    </div>
+
+    <!-- Contact Section with Email Sending -->
+    <div id="contact" class="section">
+        <h2>📬 Contact Me</h2>
+        <p>Have a project in mind? Let's work together! 👇</p>
+        <form class="contact-form" id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="email" id="recipientEmail" placeholder="Recipient Email (who should receive this?)" required>
+            <textarea rows="4" id="message" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message ✨</button>
+        </form>
+        <div id="formFeedback" style="margin-top: 1rem; font-weight: bold;"></div>
+        <p style="margin-top: 1.5rem;">📧 Or reach me directly: eden@frontend.dev</p>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 Eden - Front-End Developer | Built with ❤️ and JavaScript | Data stored locally</p>
+</footer>
+
+<!-- EmailJS Library -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    // ============================================
+    // ⚠️ IMPORTANT: REPLACE THESE WITH YOUR REAL EMAILJS CREDENTIALS ⚠️
+    // ============================================
+    // To get these:
+    // 1. Sign up at https://www.emailjs.com/
+    // 2. Go to Account → Copy Public Key
+    // 3. Go to Email Services → Add Gmail → Copy Service ID
+    // 4. Go to Email Templates → Create Template → Copy Template ID
+    // ============================================
+    
+    const YOUR_PUBLIC_KEY = 'user_xxxxxxx';     // ← REPLACE WITH YOUR PUBLIC KEY
+    const YOUR_SERVICE_ID = 'service_xxxxxxx';  // ← REPLACE WITH YOUR SERVICE ID  
+    const YOUR_TEMPLATE_ID = 'template_xxxxxxx'; // ← REPLACE WITH YOUR TEMPLATE ID
+    
+    // Initialize EmailJS (only if public key is not placeholder)
+    if(YOUR_PUBLIC_KEY !== 'user_xxxxxxx') {
+        emailjs.init({
+            publicKey: YOUR_PUBLIC_KEY,
+        });
+        console.log("✅ EmailJS initialized");
+    } else {
+        console.warn("⚠️ EmailJS not configured. Please add your public key.");
+    }
+    
+    // ============ DATA STORAGE FUNCTIONS ============
+    
+    // Initialize data in localStorage if empty
+    function initializeData() {
+        if (!localStorage.getItem('homeText')) {
+            localStorage.setItem('homeText', "Hi there! I'm a passionate front-end developer who loves creating beautiful, responsive, and user-friendly websites. I believe code is art, and every pixel matters.\n\n✨ What I do: I build modern web experiences using HTML, CSS, JavaScript, and React.\n🌍 Based in Ethiopia | Open to collaboration\n🎯 Current goal: Master advanced animations and performance optimization.");
+        }
+        
+        if (!localStorage.getItem('skills')) {
+            const defaultSkills = ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS', 'Git & GitHub', 'Responsive Design', 'Figma'];
+            localStorage.setItem('skills', JSON.stringify(defaultSkills));
+        }
+        
+        if (!localStorage.getItem('history')) {
+            const defaultHistory = [
+                { year: '2024 - Present', text: 'Freelance Front-End Developer – Built 10+ websites for local businesses.' },
+                { year: '2023 - 2024', text: 'Completed Advanced Front-End Certification – freeCodeCamp.' },
+                { year: '2022 - 2023', text: 'Started coding – HTML/CSS and built my first portfolio.' },
+                { year: '2021', text: 'Discovered my passion for web development and never looked back!' }
+            ];
+            localStorage.setItem('history', JSON.stringify(defaultHistory));
+        }
+    }
+    
+    // Load and display Home content
+    function loadHome() {
+        const homeText = localStorage.getItem('homeText');
+        document.getElementById('homeContent').innerHTML = `<p style="white-space: pre-line;">${homeText}</p>`;
+    }
+    
+    // Edit Home content
+    function editHome() {
+        const currentText = localStorage.getItem('homeText');
+        const homeDiv = document.getElementById('homeContent');
+        homeDiv.innerHTML = `<textarea id="editHomeTextarea" class="edit-textarea" rows="8">${currentText}</textarea>`;
+        document.querySelector('#home .edit-btn').style.display = 'none';
+        document.querySelector('#home .save-btn').style.display = 'inline-block';
+    }
+    
+    // Save Home content
+    function saveHome() {
+        const newText = document.getElementById('editHomeTextarea').value;
+        localStorage.setItem('homeText', newText);
+        loadHome();
+        document.querySelector('#home .edit-btn').style.display = 'inline-block';
+        document.querySelector('#home .save-btn').style.display = 'none';
+        showNotification('✅ Home content saved successfully!');
+    }
+    
+    // Load and display Skills
+    function loadSkills() {
+        const skills = JSON.parse(localStorage.getItem('skills'));
+        const skillsContainer = document.getElementById('skillsList');
+        skillsContainer.innerHTML = '';
+        skills.forEach((skill, index) => {
+            const skillBadge = document.createElement('span');
+            skillBadge.className = 'skill-badge';
+            skillBadge.innerHTML = `${skill} ❌`;
+            skillBadge.onclick = () => deleteSkill(index);
+            skillsContainer.appendChild(skillBadge);
+        });
+    }
+    
+    // Add new skill
+    function addSkill() {
+        const newSkill = document.getElementById('newSkill').value.trim();
+        if (newSkill) {
+            const skills = JSON.parse(localStorage.getItem('skills'));
+            skills.push(newSkill);
+            localStorage.setItem('skills', JSON.stringify(skills));
+            loadSkills();
+            document.getElementById('newSkill').value = '';
+            showNotification('✅ Skill added successfully!');
+        } else {
+            showNotification('⚠️ Please enter a skill name!', 'error');
+        }
+    }
+    
+    // Delete skill
+    function deleteSkill(index) {
+        const skills = JSON.parse(localStorage.getItem('skills'));
+        skills.splice(index, 1);
+        localStorage.setItem('skills', JSON.stringify(skills));
+        loadSkills();
+        showNotification('✅ Skill deleted successfully!');
+    }
+    
+    // Load and display History
+    function loadHistory() {
+        const history = JSON.parse(localStorage.getItem('history'));
+        const historyContainer = document.getElementById('historyList');
+        historyContainer.innerHTML = '';
+        history.forEach((item, index) => {
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            historyItem.innerHTML = `
+                <strong>${item.year}:</strong> ${item.text}
+                <button class="delete-btn" onclick="deleteHistory(${index})">❌ Delete</button>
+            `;
+            historyContainer.appendChild(historyItem);
+        });
+    }
+    
+    // Add new history
+    function addHistory() {
+        const year = document.getElementById('newHistoryYear').value.trim();
+        const text = document.getElementById('newHistoryText').value.trim();
+        if (year && text) {
+            const history = JSON.parse(localStorage.getItem('history'));
+            history.unshift({ year: year, text: text });
+            localStorage.setItem('history', JSON.stringify(history));
+            loadHistory();
+            document.getElementById('newHistoryYear').value = '';
+            document.getElementById('newHistoryText').value = '';
+            showNotification('✅ History added successfully!');
+        } else {
+            showNotification('⚠️ Please fill both year and description!', 'error');
+        }
+    }
+    
+    // Delete history
+    function deleteHistory(index) {
+        const history = JSON.parse(localStorage.getItem('history'));
+        history.splice(index, 1);
+        localStorage.setItem('history', JSON.stringify(history));
+        loadHistory();
+        showNotification('✅ History deleted successfully!');
+    }
+    
+    // ============ CONTACT FORM WITH EMAIL ============
+    
+    // Handle form submission
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const recipient = document.getElementById('recipientEmail').value;
+            const message = document.getElementById('message').value;
+            const feedbackDiv = document.getElementById('formFeedback');
+            
+            if(!name || !email || !recipient || !message) {
+                feedbackDiv.innerHTML = "⚠️ Please fill all fields including recipient email.";
+                feedbackDiv.style.color = "red";
+                return;
+            }
+            
+            // Check if EmailJS is configured
+            if(YOUR_PUBLIC_KEY === 'user_xxxxxxx' || YOUR_SERVICE_ID === 'service_xxxxxxx' || YOUR_TEMPLATE_ID === 'template_xxxxxxx') {
+                // Fallback: Store message in localStorage
+                let messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                messages.push({
+                    name: name,
+                    email: email,
+                    recipient: recipient,
+                    message: message,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('contactMessages', JSON.stringify(messages));
+                
+                feedbackDiv.innerHTML = `✅ Message saved locally! To actually send emails, sign up at EmailJS.com and replace the 3 credentials in the code.`;
+                feedbackDiv.style.color = "green";
+                contactForm.reset();
+                showNotification('💾 Message saved locally!');
+                return;
+            }
+            
+            // Show loading message
+            feedbackDiv.innerHTML = "📧 Sending message...";
+            feedbackDiv.style.color = "blue";
+            
+            // Prepare template parameters
+            const templateParams = {
+                from_name: name,
+                from_email: email,
+                to_email: recipient,
+                message: message,
+                reply_to: email
+            };
+            
+            // Send email using EmailJS
+            emailjs.send(YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    feedbackDiv.innerHTML = `✅ Message sent successfully to ${recipient}! I'll reply soon.`;
+                    feedbackDiv.style.color = "green";
+                    contactForm.reset();
+                    showNotification('📧 Email sent successfully!');
+                })
+                .catch(function(error) {
+                    console.error('FAILED...', error);
+                    let errorMsg = "❌ Failed to send message. ";
+                    
+                    if(error.text && error.text.includes("authentication")) {
+                        errorMsg += "Please reconnect your Gmail account in EmailJS dashboard → Services → Edit → Disconnect then Reconnect and check 'Send email on your behalf'.";
+                    } else if(error.text && error.text.includes("grant")) {
+                        errorMsg += "Your Gmail connection has expired. Please reconnect in EmailJS dashboard → Services.";
+                    } else {
+                        errorMsg += `Error: ${error.text || 'Unknown error. Check EmailJS configuration.'}`;
+                    }
+                    
+                    feedbackDiv.innerHTML = errorMsg;
+                    feedbackDiv.style.color = "red";
+                    showNotification('❌ Failed to send email. Check console.', 'error');
+                });
+        });
+    }
+    
+    // ============ NOTIFICATION FUNCTION ============
+    function showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.style.backgroundColor = type === 'success' ? '#4caf50' : '#f44336';
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+    
+    // ============ NAVIGATION FUNCTIONS ============
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    const sections = {
+        home: document.getElementById('home'),
+        skills: document.getElementById('skills'),
+        history: document.getElementById('history'),
+        contact: document.getElementById('contact')
+    };
+    
+    function switchSection(sectionId) {
+        Object.values(sections).forEach(section => {
+            if(section) section.classList.remove('active-section');
+        });
+        if(sections[sectionId]) sections[sectionId].classList.add('active-section');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-section') === sectionId) {
+                link.classList.add('active');
+            }
+        });
+        
+        // Reload data when switching to sections
+        if(sectionId === 'home') loadHome();
+        if(sectionId === 'skills') loadSkills();
+        if(sectionId === 'history') loadHistory();
+    }
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sectionId = this.getAttribute('data-section');
+            switchSection(sectionId);
+        });
+    });
+    
+    // ============ INITIALIZE EVERYTHING ============
+    initializeData();
+    loadHome();
+    loadSkills();
+    loadHistory();
+    
+    console.log("🚀 Website ready! Features: 360° rotating image, data storage, email ready!");
+    if(YOUR_PUBLIC_KEY === 'user_xxxxxxx') {
+        console.log("📧 EmailJS not configured. Messages will be saved locally instead.");
+        console.log("📧 To enable email sending: Sign up at EmailJS.com and replace the 3 credentials.");
+    } else {
+        console.log("📧 EmailJS is configured and ready to send emails!");
+    }
+</script>
+
+</body>
+</html>
